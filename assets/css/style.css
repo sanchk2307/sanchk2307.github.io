@@ -115,6 +115,9 @@ section.block { padding: 72px 0; }
 .proj-head .when { color: var(--gold); font-family: var(--mono); font-size: .82rem; white-space: nowrap; padding-top: 2px; }
 .project .pbr { grid-template-columns: 112px 1fr; gap: 6px 14px; margin-bottom: 18px; }
 .project .pbr b { color: var(--gold); font-weight: 600; }
+.proj-figure { margin: 0 0 18px; border: 1px solid var(--panel-border); border-radius: 10px; overflow: hidden; background: #0b1120; }
+.proj-figure img { display: block; width: 100%; height: auto; }
+.proj-figure figcaption { color: var(--muted); font-size: .85rem; padding: 10px 14px; }
 .code-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .92rem; font-weight: 500; }
 
 /* Timeline */

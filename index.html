@@ -122,13 +122,18 @@
               </div>
               <span class="when">Oct – Nov 2026</span>
             </div>
-            <p>A real-time pipeline that follows the International Space Station around the planet.</p>
+            <p>A streaming pipeline that follows the International Space Station around the planet.</p>
             <dl class="pbr">
-              <dt>Ingest</dt><dd>A VM producer polls the OpenNotify API every 10 s and pushes events to Azure Event Hubs through its Kafka-compatible API.</dd>
-              <dt>Process</dt><dd>Databricks serverless streams the events into checkpointed Bronze, Silver and Gold Delta tables, with validation, type-casting and deduplication.</dd>
+              <dt>Ingest</dt><dd>A VM polls the OpenNotify API every 10 seconds and sends each position to Azure Event Hubs.</dd>
+              <dt>Process</dt><dd>Databricks reads the events through the Kafka endpoint and loads only new ones into Bronze and Silver on each run, then rebuilds Gold.</dd>
               <dt>Secure</dt><dd>Managed identities and a Unity Catalog service credential instead of keys, separate Sender and Receiver roles, and no inbound ports on the VM.</dd>
-              <dt>Result</dt><dd><b>921 readings</b> over a 190-minute run covering two orbits, shown on an interactive Folium map with one colour per orbit. The latitude chart shows the ISS's inclination of roughly ±51.6°.</dd>
+              <dt>Result</dt><dd><b>921 of 1,140 polls</b> succeeded over 190 minutes. The other 219 were API timeouts, which were logged without stopping the collection.</dd>
             </dl>
+            <figure class="proj-figure">
+              <a href="images/iss-orbits.png"><img src="images/iss-orbits.png" width="1317" height="509" loading="lazy"
+                alt="Folium world map showing the ISS ground track over two orbits, each in its own colour, with a marker at the latest position over the South Pacific" /></a>
+              <figcaption>The ISS ground track on the interactive Folium map, one colour per orbit.</figcaption>
+            </figure>
             <div class="chips">
               <span class="chip">Python</span><span class="chip">Azure Event Hubs (Kafka API)</span>
               <span class="chip">Spark Structured Streaming</span><span class="chip">Databricks</span>
